@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#0b1021">
+  <meta name="description" content="Além dos Dias Difíceis — Parte 2: Entre Luzes e Recomeços.">
+  <title>Além dos Dias Difíceis — Parte 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="titleScreen" class="screen active">
+      <div class="intro-world" aria-hidden="true">
+        <div class="moon"></div><div class="stars-layer"></div><div class="far-hill"></div><div class="near-hill"></div>
+        <div class="lantern lantern-a"></div><div class="lantern lantern-b"></div><div class="lantern lantern-c"></div>
+      </div>
+      <article class="intro-card">
+        <div class="rafi-emblem" aria-hidden="true"><span>🐱</span><i></i></div>
+        <p class="eyebrow">Uma continuação feita para Gaby</p>
+        <h1>Além dos Dias Difíceis</h1>
+        <h2>Parte 2 — Entre Luzes e Recomeços</h2>
+        <p class="intro-copy">Rafi encontra um mapa que muda conforme o coração de quem segura. Em cada lugar existem descobertas, escolhas e uma conversa que Rafihx precisa ter com honestidade.</p>
+        <div class="intro-actions"><button id="newGame" class="primary">Começar nova jornada</button><button id="continueGame">Continuar</button></div>
+        <button id="titleSettings" class="ghost">Configurações</button>
+      </article>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <canvas id="game" width="960" height="540" aria-label="Mundo do jogo"></canvas>
+      <div id="weather" class="weather" aria-hidden="true"></div><div id="vignette"></div><div id="fade"></div>
+      <div class="top-controls"><button id="openMenu" class="circle-btn glass" aria-label="Abrir menu">☰</button><div class="place-group glass"><strong id="placeName">Passagem das Lanternas</strong><small id="timeLabel">Fim de tarde</small></div></div>
+      <div id="contextHint" class="context-hint glass">Explore com calma.</div>
+      <div class="mobile-controls"><div id="joystick" class="joystick"><div id="stick" class="stick"></div></div><button id="action" class="action"><span>✦</span><small>Interagir</small></button></div>
+    </section>
+
+    <section id="endingScreen" class="screen">
+      <div class="ending-world" aria-hidden="true"><div class="ending-stars"></div><div class="ending-light"></div></div>
+      <article class="ending-card"><p class="eyebrow">Fim da Parte 2</p><h2>O caminho continua sendo seu.</h2><p id="endingText"></p><div class="ending-actions"><button id="freeExplore" class="primary">Explorar livremente</button><button id="showCredits">Créditos</button></div></article>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" hidden><div class="drawer-panel">
+    <header><div><p class="eyebrow">Jornada</p><h2>Entre Luzes e Recomeços</h2></div><button id="closeMenu" class="circle-btn">✕</button></header>
+    <div class="stats"><article><span>✨</span><strong id="discoveries">0</strong><small>descobertas</small></article><article><span>⭐</span><strong id="stars">0</strong><small>estrelas</small></article><article><span>💗</span><strong id="care">0</strong><small>carinho</small></article></div>
+    <section class="quest-card"><p class="eyebrow">Missão atual</p><h3 id="questTitle">A passagem escondida</h3><p id="questText">Encontre a primeira lanterna.</p><div class="quest-progress"><i id="questBar"></i></div></section>
+    <section class="companion-card"><div class="companion-avatar">🐱</div><div><strong>Rafi</strong><p id="rafiMood">Observando o caminho com você.</p></div></section>
+    <section class="weekly-card"><p class="eyebrow">Lembrete da semana</p><div class="week-row"><span>SEG<small>começar</small></span><span class="hard-day">QUA<small>respirar</small></span><span class="hard-day">SEX<small>acolher</small></span><span class="rest-day">DOM<small>descansar</small></span></div></section>
+    <nav class="menu-actions"><button id="openMap">🗺️ Mapa da jornada</button><button id="openJournal">📖 Diário e descobertas</button><button id="openMessages">💌 Mensagens para Gaby</button><button id="openPhone">📱 Celular da Gaby</button><button id="openSettings">⚙️ Configurações</button><button id="saveGame">💾 Salvar agora</button></nav>
+  </div></aside>
+
+  <section id="dialogue" class="dialogue" hidden><div id="portrait" class="portrait">🐱</div><div class="dialogue-body"><strong id="speaker">Rafi</strong><p id="line"></p><div id="choices" class="choices"></div><small id="dialogueHint">Toque para continuar</small></div></section>
+
+  <section id="mapModal" class="modal" hidden><div class="modal-panel large"><header><div><p class="eyebrow">Jornada</p><h2>Mapa dos Recomeços</h2></div><button data-close="mapModal" class="circle-btn">✕</button></header><div id="mapList" class="map-list"></div></div></section>
+  <section id="journalModal" class="modal" hidden><div class="modal-panel large"><header><div><p class="eyebrow">Coleção</p><h2>Diário da Gaby</h2></div><button data-close="journalModal" class="circle-btn">✕</button></header><div class="journal-tools"><input id="journalSearch" type="search" placeholder="Pesquisar descoberta"><select id="journalFilter"><option value="found">Encontradas</option><option value="all">Todas</option></select></div><div id="journalList" class="journal-list"></div></div></section>
+  <section id="messagesModal" class="modal" hidden><div class="modal-panel message-card"><button data-close="messagesModal" class="circle-btn close-corner">✕</button><p class="eyebrow">Para Gaby</p><div class="letter-icon">💌</div><blockquote id="specialMessage"></blockquote><button id="nextMessage" class="primary">Outra mensagem</button></div></section>
+
+  <section id="phoneModal" class="modal" hidden>
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <header class="phone-status">
+        <span id="phoneTime">18:01</span>
+        <strong>GABY</strong>
+        <button data-close="phoneModal" class="phone-close">✕</button>
+      </header>
+
+      <section id="phoneHome" class="phone-screen active-phone-screen">
+        <div class="phone-wallpaper">
+          <p>Um detalhe bonito de cada vez.</p>
+        </div>
+        <div id="phoneApps" class="phone-app-grid">
+          <button class="phone-app" data-app="week"><i>📅</i><span>Semana</span></button>
+          <button class="phone-app" data-app="breath"><i>🌬️</i><span>Respirar</span></button>
+          <button class="phone-app" data-app="letters"><i>💌</i><span>Cartas</span></button>
+          <button class="phone-app" data-app="stars"><i>⭐</i><span>Estrelas</span></button>
+          <button class="phone-app" data-app="memory"><i>🌸</i><span>Memórias</span></button>
+          <button class="phone-app" data-app="rafi"><i>🐱</i><span>Rafi</span></button>
+          <button class="phone-app" data-app="quiet"><i>🌙</i><span>Silêncio</span></button>
+          <button class="phone-app locked-app" data-app="secret"><i>🔒</i><span>Surpresa</span></button>
+        </div>
+        <div class="phone-dock">
+          <button class="phone-app" data-app="support"><i>🤍</i><span>Acolher</span></button>
+          <button class="phone-app" data-app="promise"><i>🕯️</i><span>Atitudes</span></button>
+        </div>
+      </section>
+
+      <section id="phoneAppScreen" class="phone-screen">
+        <header class="phone-app-header">
+          <button id="phoneBack">‹</button>
+          <div>
+            <small>Celular da Gaby</small>
+            <strong id="phoneAppTitle">Aplicativo</strong>
+          </div>
+        </header>
+        <div id="phoneAppContent" class="phone-app-content"></div>
+      </section>
+
+      <div class="phone-home-indicator"></div>
+    </div>
+  </section>
+
+  <section id="settingsModal" class="modal" hidden><div class="modal-panel"><header><div><p class="eyebrow">Preferências</p><h2>Configurações</h2></div><button data-close="settingsModal" class="circle-btn">✕</button></header><label><span><strong>Efeitos visuais</strong><small>Clima, partículas e brilho.</small></span><input id="effects" type="checkbox" checked></label><label><span><strong>Texto rápido</strong><small>Mostra o diálogo imediatamente.</small></span><input id="fastText" type="checkbox"></label><label><span><strong>Vibração</strong><small>Resposta tátil no celular.</small></span><input id="vibration" type="checkbox" checked></label><label><span><strong>Controles discretos</strong><small>Deixa mais do cenário visível.</small></span><input id="transparentControls" type="checkbox"></label><button id="reset" class="danger">Apagar progresso</button></div></section>
+  <section id="minigameModal" class="modal" hidden><div class="modal-panel large"><header><div><p class="eyebrow">Momento especial</p><h2 id="minigameTitle">Minijogo</h2></div><button data-close="minigameModal" class="circle-btn">✕</button></header><div id="minigame"></div></div></section>
+  <section id="creditsModal" class="modal" hidden><div class="modal-panel message-card"><p class="eyebrow">Créditos</p><h2>Entre Luzes e Recomeços</h2><p>Uma história feita para <strong>Gaby</strong>.</p><p>Com <strong>Rafi</strong> como companhia.</p><p><strong>Rafihx</strong> aparece para reconhecer o passado, escutar com respeito e demonstrar mudança através de atitudes.</p><button data-close="creditsModal" class="primary">Voltar</button></div></section>
+  <script src="script.js"></script>
+</body>
+</html>

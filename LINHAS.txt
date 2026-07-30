@@ -1,0 +1,5 @@
+index.html: 107 linhas
+style.css: 177 linhas
+script.js: 44401 linhas
+README.txt: 59 linhas
+Total principal: 44744 linhas
